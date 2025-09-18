@@ -40,4 +40,4 @@ class TaskStorage:
         return self._tasks.get(task_id)
 
 
-storage = TaskStorage()
+storage_inst = TaskStorage()
