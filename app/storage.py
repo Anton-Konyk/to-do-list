@@ -1,7 +1,7 @@
 from typing import Dict
 from itertools import count
 from threading import Lock
-from app.models import Task
+from schemas import Task
 
 
 class TaskStorage:
@@ -9,6 +9,10 @@ class TaskStorage:
         self._tasks: Dict[int, Task] = {}
         self._id_counter = count(1)
         self._lock = Lock()
+
+    def reset(self):
+        self._tasks: Dict[int, Task] = {}
+        self._id_counter = count(1)
 
     def list_tasks(self):
         return list(self._tasks.values())
