@@ -9,9 +9,3 @@ app = FastAPI(
 )
 
 app.include_router(tasks.router)
-
-
-@app.get("/")
-def read_root():
-    # Root route just returns a message
-    return {"message": "Hello, FastAPI!"}
